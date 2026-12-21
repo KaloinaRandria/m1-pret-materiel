@@ -115,7 +115,7 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> `main` contenu principal de la page. `footer` pied de page . `nav` module de navigation
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
@@ -127,7 +127,7 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> `container` centralise les elements. `container-fluid` prend la largeur de l'ecran
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
@@ -166,4 +166,4 @@ Pour le défi C (Tailwind), complétez la comparaison :
 - [x] Journal placé dans `https://github.com/KaloinaRandria/m1-pret-materiel` du dépôt public
 - [x] Captures à 360, 768 et 1280 px dans `..`
 - [x] Sources placées dans `../../seance-01`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Tag `seance-01` créé et poussé
