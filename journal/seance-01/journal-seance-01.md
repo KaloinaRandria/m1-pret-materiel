@@ -47,7 +47,9 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse : 
+> Réponse : `id` identifiant unique dans toute la page, utilisé par le CSS et le JavaScript. \
+> `name` nom de la donnée envoyée au serveur lors de la soumission du formulaire ; il peut être répété dans la page. \
+> `name` va servir à PHP.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
