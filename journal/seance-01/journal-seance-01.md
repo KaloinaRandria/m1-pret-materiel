@@ -53,7 +53,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse : 
+> Réponse : La navigation se replie a 575px. 
+> C'est la classe `navbar-expand-sm` qui commande ce seuil.
 
 ---
 
@@ -63,13 +64,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 3 / niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 10 min.J'ai eu du mal a integrer le bouton de repli sur mobile
+- **Prompt envoyé** : "tu peux m'expliquer comment proceder au repli du navbar sur mobile ?"
+- **Réponse retenue** (résumé) : `navbar-expand-sm` le seuil, `navbar-toggler` le bouton hamburger, `data-bs-toggle`+`data-bs-target` lien entre le bouton et le menu, `collapse navbar-collapse` la zone qui se replie
+- **Réponse rejetée ou modifiée**, avec la raison :l'IA proposait aussi les attributs `aria-*` sert au lecteurs d'ecran.Rejetée: non demandée.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : test dans le navigateur avec `Responsive design mode` (safari) , puis ajuster la largeur de la page html sur 575px
+- **Apprentissage** (une phrase, avec vos mots) : l'usage de l'attribut `data-bs-*` , l'element a ouvrir ou a fermer s'identifie par `id` (ex: `id = "menu"` , `data-bs-target = "#menu"`)
 
 ### Échange n° 2
 
