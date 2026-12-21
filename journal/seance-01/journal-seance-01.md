@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 13:50| 1 |Squelette liste.html complété (8 trous), 4 équipements saisis| Validateur HTML (W3C HS)| Chercher une equivalence pour valider la page liste en local (vnu) |
 | 15:00| 2 |formulaire.html complété | -| -|
-| | 3 | | | |
+| 21:10| 3 | Barre responsive,liens courante visible , bouton repli sur mobile.Contenu centré dans un conteneur. Lignes rayées, survol , état en couleurs , formulaire bien structurer. pied de page discret | Repli du Bouton sur Mobile (utilisation de `data-bs-*`)| Chercher comment fonctionne les attribut de la balise button pour integrer dans le navbar responsive|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -65,7 +65,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 1
 
 - **Partie / niveau** : partie 3 / niveau 1
-- **Essai seul avant le prompt** (durée, résultat) : 10 min.J'ai eu du mal a integrer le bouton de repli sur mobile
+- **Essai seul avant le prompt** (durée, résultat) : 10 min. J'ai eu du mal a integrer le bouton de repli sur mobile
 - **Prompt envoyé** : "tu peux m'expliquer comment proceder au repli du navbar sur mobile ?"
 - **Réponse retenue** (résumé) : `navbar-expand-sm` le seuil, `navbar-toggler` le bouton hamburger, `data-bs-toggle`+`data-bs-target` lien entre le bouton et le menu, `collapse navbar-collapse` la zone qui se replie
 - **Réponse rejetée ou modifiée**, avec la raison :l'IA proposait aussi les attributs `aria-*` sert au lecteurs d'ecran.Rejetée: non demandée.
@@ -74,15 +74,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : partie 3 / niveau 7
+- **Essai seul avant le prompt** : 5 min. 
+- **Prompt envoyé** : comment garder le footer en bas , car elle bouge selon la taille des elements au dessus
+- **Réponse retenue** : sticky footer -> https://getbootstrap.com/docs/5.3/examples/sticky-footer/.`<body>` en `d-flex flex-column min-vh-100`, et `mt-auto` sur le `<footer>`
+- **Réponse rejetée ou modifiée** : - 
+- **Vérification effectuée** : tester
+- **Apprentissage** : `d-flex`
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
@@ -90,7 +89,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Le footer bouge en fonction de la longueur de la page|quand la page est courte, le footer suit directement le `<main>` au lieu de rester en bas de l'écran |https://getbootstrap.com/docs/5.3/utilities/flex/| Structurer la page au debut et s'inspirer de l'exemple sticky footer|
 
 ---
 
@@ -152,19 +151,19 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `..`
-- [ ] Sources placées dans `../../seance-01`, commits poussés
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `https://github.com/KaloinaRandria/m1-pret-materiel` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `..`
+- [x] Sources placées dans `../../seance-01`, commits poussés
 - [ ] Tag `seance-01` créé et poussé
