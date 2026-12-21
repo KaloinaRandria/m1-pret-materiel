@@ -10,19 +10,22 @@
 <body>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <header>
-    <h1>Prêt de matériel</h1>
-    <nav class="navbar bg-body-tertiary">
-        <ul class="nav nav-pills flex-column flex-sm-row w-100">
-        <li class="nav-item flex-sm-fill text-sm-center">
-                <a class="nav-link" href="index.html">Accueil</a>
-            </li>
-            <li class="nav-item flex-sm-fill text-sm-center">
-                <a class="nav-link" href="liste.html">Équipements</a>
-            </li>
-            <li class="nav-item flex-sm-fill text-sm-center">
-                <a class="nav-link active" href="formulaire.html">Nouveau prêt</a>
-            </li>
-        </ul>
+    <nav class="navbar navbar-expand-sm bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menu" aria-controls="menu"
+                    aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="nav-pills navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="liste.html">Équipements</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="formulaire.html">Nouveau prêt</a></li>
+                </ul>
+            </div>
+        </div>
     </nav>
 </header>
 <main>
