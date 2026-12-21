@@ -166,4 +166,4 @@ Pour le défi C (Tailwind), complétez la comparaison :
 - [x] Journal placé dans `https://github.com/KaloinaRandria/m1-pret-materiel` du dépôt public
 - [x] Captures à 360, 768 et 1280 px dans `..`
 - [x] Sources placées dans `../../seance-01`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Tag `seance-01` créé et poussé
