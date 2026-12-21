@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 13:50| 1 |Squelette liste.html complété (8 trous), 4 équipements saisis| Validateur HTML (W3C HS)| Chercher une equivalence pour valider la page liste en local (vnu) |
-| | 2 | | | |
+| 15:00| 2 |formulaire.html complété | -| -|
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
