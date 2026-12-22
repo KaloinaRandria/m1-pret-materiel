@@ -7,8 +7,8 @@
 | **Date** | 21/12/2026|
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/KaloinaRandria/m1-pret-materiel|
-| **Chemin de ce journal** | `..` |
-| **Dernier commit** | |
+| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
+| **Dernier commit** | Extension : page detail.html|
 
 ---
 
