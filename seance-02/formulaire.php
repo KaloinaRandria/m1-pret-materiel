@@ -1,3 +1,26 @@
+<?php
+require __DIR__ . '/inc/db.php';
+$pdo = connecter();
+
+$equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
+$equipement_id = (int) ($_GET['equipement'] ?? 0);
+
+$emprunteur = '';
+$email = '';
+$date_sortie = '';
+$retour_prevu = '';
+$remarque = '';
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $emprunteur = trim($_POST['emprunteur'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $equipement_id = (int) ($_POST['equipement'] ?? 0);
+    $date_sortie = trim($_POST['date_sortie'] ?? '');
+    $retour_prevu = trim($_POST['date_retour'] ?? '');
+    $remarque = trim($_POST['remarques'] ?? '');
+}
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -29,41 +52,43 @@
 </header>
 <main class="container my-5">
     <h2 class="mb-3">Nouveau prêt</h2>
-    <form action="#" method="post">
+    <form action="formulaire.php" method="post">
         <div class="mb-3">
             <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
-            <input type="text" class="form-control" id="emprunteur" name="emprunteur" required>
+            <input type="text" class="form-control" id="emprunteur" name="emprunteur" value="<?= e($emprunteur) ?>" required>
         </div>
 
         <div class="mb-3">
             <label for="email" class="form-label">E-mail</label>
-            <input type="email" class="form-control" id="email" name="email" required>
+            <input type="email" class="form-control" id="email" name="email" value="<?= e($email) ?>" required>
         </div>
 
         <div class="mb-3">
             <label for="equipement" class="form-label">Équipement</label>
             <select id="equipement" class="form-select" name="equipement">
-                <option value="VP-001">Vidéoprojecteur</option>
-                <option value="VP-002">Appareil Photo</option>
-                <option value="VP-003">Cable HDMI</option>
-                <option value="VP-004">Rallonge</option>
+                <option value="">Choisir un equipement</option>
+                <?php foreach ($equipements as $equipement): ?>
+                <option value="<?= (int) $equipement['id'] ?>" <?= $equipement['id'] === $equipement_id ? 'selected' : '' ?>>
+                    <?= e($equipement['designation']) ?>
+                </option>
+                <?php endforeach; ?>
             </select>
         </div>
 
         <div class="row mb-3 g-3">
             <div class="col-md">
                 <label for="date_sortie" class="form-label">Date de sortie</label>
-                <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
+                <input type="date" class="form-control" id="date_sortie" name="date_sortie" value="<?= e($date_sortie) ?>" required>
             </div>
             <div class="col-md">
                 <label for="date_retour" class="form-label">Retour prévu</label>
-                <input type="date" class="form-control" id="date_retour" name="date_retour" required>
+                <input type="date" class="form-control" id="date_retour" name="date_retour" value="<?= e($retour_prevu) ?>" required>
             </div>
         </div>
 
         <div class="mb-3">
             <label for="remarques" class="form-label">Remarques</label>
-            <textarea id="remarques" class="form-control" name="remarques" rows="3"></textarea>
+            <textarea id="remarques" class="form-control" name="remarques" rows="3"><?= e($remarque) ?></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>

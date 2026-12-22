@@ -31,9 +31,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 11h10| 1 | Completer le schema.sql et inc/db.php . Completer init.php puis lancer la commande `php init.php`| Completion de db.php | Documentation officielle de php SQLite|
-| | 2 | | | |
-| | 3 | | | |
+| 11h10| 1 | Completer le schema.sql et inc/db.php . Completer init.php puis lancer la commande `php init.php`| Completion de db.php | Documentation officielle de php SQLite https://www.php.net/manual/fr/ref.pdo-sqlite.connection.php https://www.php.net/manual/fr/pdo.exec.php|
+| 15h09| 2 | Dynamisation de la page liste.php : tableau des equipements, badge dynamique pour les etats en utilisant la fonction `match()` de php| dynamisation de la `class` de badge de etat|Documentation officielle de php https://www.php.net/manual/fr/control-structures.match.php |
+| | 3 | | | https://www.php.net/manual/fr/reserved.variables.server.php|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
