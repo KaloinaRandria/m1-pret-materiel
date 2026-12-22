@@ -10,6 +10,7 @@ $email = '';
 $date_sortie = '';
 $retour_prevu = '';
 $remarque = '';
+$erreurs = [];
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $emprunteur = trim($_POST['emprunteur'] ?? '');
@@ -18,6 +19,34 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $date_sortie = trim($_POST['date_sortie'] ?? '');
     $retour_prevu = trim($_POST['date_retour'] ?? '');
     $remarque = trim($_POST['remarques'] ?? '');
+    if (empty($emprunteur)) {
+        $erreurs[] = "nom de l'emprunteur est obligatoire";
+    }
+    if (empty($email)) {
+        $erreurs[] = "email est obligatoire";
+    }
+    if (empty($date_sortie)) {
+        $erreurs[] = "date de sortie est obligatoire";
+    }
+    if (empty($retour_prevu)) {
+        $erreurs[] = "retour prevu est obligatoire";
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreurs[] = "email n'est pas valide";
+    }
+    if ($date_sortie > $retour_prevu) {
+        $erreurs[] = "date de sortie plus grand que retour prevu";
+    }
+    if ($date_sortie > $retour_prevu) {
+        $erreurs[] = "date de sortie plus grand que retour prevu";
+    }
+
+    $requete = $pdo->prepare("SELECT * FROM equipements WHERE id = ? AND etat = 'Disponible'");
+    $requete->execute([$equipement_id]);
+    $equipement = $requete->fetch();
+    if ($equipement === false) {
+        $erreurs[] = "équipement non disponible";
+    }
 }
 
 ?>
@@ -52,15 +81,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </header>
 <main class="container my-5">
     <h2 class="mb-3">Nouveau prêt</h2>
+    <?php if (count($erreurs) > 0) {
+        foreach ($erreurs as $error) { ?>
+            <div class="alert alert-danger" role="alert">
+                <?= $error ?>
+            </div>
+    <?php }
+    } ?>
+
     <form action="formulaire.php" method="post">
         <div class="mb-3">
             <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
-            <input type="text" class="form-control" id="emprunteur" name="emprunteur" value="<?= e($emprunteur) ?>" required>
+            <input type="text" class="form-control" id="emprunteur" name="emprunteur" value="<?= e($emprunteur) ?>">
         </div>
 
         <div class="mb-3">
             <label for="email" class="form-label">E-mail</label>
-            <input type="email" class="form-control" id="email" name="email" value="<?= e($email) ?>" required>
+            <input type="text" class="form-control" id="email" name="email" value="<?= e($email) ?>">
         </div>
 
         <div class="mb-3">
@@ -78,11 +115,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div class="row mb-3 g-3">
             <div class="col-md">
                 <label for="date_sortie" class="form-label">Date de sortie</label>
-                <input type="date" class="form-control" id="date_sortie" name="date_sortie" value="<?= e($date_sortie) ?>" required>
+                <input type="date" class="form-control" id="date_sortie" name="date_sortie" value="<?= e($date_sortie) ?>">
             </div>
             <div class="col-md">
                 <label for="date_retour" class="form-label">Retour prévu</label>
-                <input type="date" class="form-control" id="date_retour" name="date_retour" value="<?= e($retour_prevu) ?>" required>
+                <input type="date" class="form-control" id="date_retour" name="date_retour" value="<?= e($retour_prevu) ?>">
             </div>
         </div>
 
