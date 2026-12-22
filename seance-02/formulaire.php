@@ -2,7 +2,10 @@
 require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 
-$equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
+$equipements = $pdo->query("SELECT * 
+                                    FROM equipements 
+                                    WHERE etat = 'Disponible' 
+                                    ORDER BY reference")->fetchAll();
 $equipement_id = (int) ($_GET['equipement'] ?? 0);
 
 $emprunteur = '';
@@ -37,15 +40,44 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($date_sortie > $retour_prevu) {
         $erreurs[] = "date de sortie plus grand que retour prevu";
     }
-    if ($date_sortie > $retour_prevu) {
-        $erreurs[] = "date de sortie plus grand que retour prevu";
-    }
+
 
     $requete = $pdo->prepare("SELECT * FROM equipements WHERE id = ? AND etat = 'Disponible'");
     $requete->execute([$equipement_id]);
     $equipement = $requete->fetch();
     if ($equipement === false) {
         $erreurs[] = "équipement non disponible";
+    }
+
+    if (empty($erreurs)) {
+        try {
+            $pdo->beginTransaction();
+            $insert_prets = $pdo->prepare("INSERT INTO prets (
+                   equipement_id,
+                   emprunteur,
+                   email,
+                   date_sortie,
+                   date_retour_prevue,
+                   remarques)
+            VALUES(?,?,?,?,?,?)");
+            $insert_prets->execute([$equipement_id,
+                    $emprunteur,
+                    $email,
+                    $date_sortie,
+                    $retour_prevu,
+                    $remarque]);
+
+            $maj_etat = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ?");
+            $maj_etat->execute([$equipement_id]);
+
+            $pdo->commit();
+
+            header("Location: liste.php");
+            exit();
+        } catch (Exception $e) {
+            $pdo->rollback();
+            throw $e;
+        }
     }
 }
 
@@ -72,8 +104,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="nav-pills navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>
-                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="liste.php">Équipements</a></li>
-                    <li class="nav-item"><a class="nav-link" href="formulaire.php">Nouveau prêt</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="liste.php">Équipements</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="formulaire.php">Nouveau prêt</a></li>
                 </ul>
             </div>
         </div>
@@ -84,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <?php if (count($erreurs) > 0) {
         foreach ($erreurs as $error) { ?>
             <div class="alert alert-danger" role="alert">
-                <?= $error ?>
+                <?= e($error) ?>
             </div>
     <?php }
     } ?>
