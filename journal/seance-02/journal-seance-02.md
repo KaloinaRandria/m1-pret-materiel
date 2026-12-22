@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 11h10| 1 | Completer le schema.sql et inc/db.php| Completion de db.php | Documentation officielle de php SQLite|
+| 11h10| 1 | Completer le schema.sql et inc/db.php . Completer init.php puis lancer la commande `php init.php`| Completion de db.php | Documentation officielle de php SQLite|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse : `PDO::ERRMODE_EXCEPTION` leve une exception quand la table appelee n'existe pas
+> Réponse : Au premier lancement de `php.init`, les tables n'existent pas encore, au deuxieme lancement , le script efface les tables qui existent puis les recreent avec la commande `DROP TABLE IF EXISTS`. `PDO::ERRMODE_EXCEPTION` leve une exception quand la table appelee n'existe pas. le fichier `.sqlite` n'est pas versionne car elle est cree a partir de `php.init` qui appelle `schema.sql`
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
