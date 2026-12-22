@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 13:50| 1 |Squelette liste.html complété (8 trous), 4 équipements saisis| Validateur HTML (W3C HS)| Chercher une equivalence pour valider la page liste en local (vnu) |
 | 15:00| 2 |formulaire.html complété | -| -|
 | 21:10| 3 | Barre responsive,liens courante visible , bouton repli sur mobile.Contenu centré dans un conteneur. Lignes rayées, survol , état en couleurs , formulaire bien structurer. pied de page discret | Repli du Bouton sur Mobile (utilisation de `data-bs-*`)| Chercher comment fonctionne les attribut de la balise button pour integrer dans le navbar responsive|
-| | 4 | | | |
+| 21:47| 4 | Capture d'ecran de chaque page| | |
 | | 5 | | | |
 | | 6 | | | |
 
