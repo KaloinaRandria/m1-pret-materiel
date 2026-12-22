@@ -1,3 +1,29 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+    $pdo = connecter();
+    $equipement_id = filter_var( $_GET['id'] ?? 0 ,FILTER_VALIDATE_INT);
+
+    $requete = $pdo->prepare("SELECT * FROM equipements WHERE id = ?");
+    $requete->execute([$equipement_id]);
+    $equipement = $requete->fetch();
+
+    if ($equipement === false) {
+        http_response_code(404);
+        echo "equipement introuvable";
+        exit();
+    }
+
+    $requete_historique = $pdo->prepare("SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC ");
+    $requete_historique->execute([$equipement_id]);
+    $prets = $requete_historique->fetchAll();
+
+    $classe = match ($equipement['etat']) {
+        'Disponible' => 'text-bg-success',
+        'En panne' => 'text-bg-danger',
+        'Prêté' => 'text-bg-warning',
+    } ;
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -32,18 +58,34 @@
     <div class="card mt-3">
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center">
-                <h1 class="card-title h5 mb-0">VP-001 · Vidéoprojecteur</h1>
-                <span class="badge rounded-pill text-bg-success">Disponible</span>
+                <h1 class="card-title h5 mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h1>
+                <span class="badge rounded-pill <?= $classe ?>"><?= e($equipement['etat']) ?></span>
             </div>
 
-            <p class="card-text">Salle B12 · acheté en 2023 </p>
-            <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
+            <?php if ($equipement['etat'] == 'Disponible') : ?>
+                <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>" class="btn btn-primary mt-3">Emprunter</a>
+            <?php endif; ?>
         </div>
     </div>
     <h2 class="h3 mt-3">Historique des prêts</h2>
     <ul>
-        <li>Rakoto · 12/11 → 14/11</li>
-        <li>Rasoa · 03/11 → 05/11</li>
+        <?php if(empty($prets)) : ?>
+            <p>Aucun prêt</p>
+        <?php endif; ?>
+
+        <?php foreach ($prets as $pret) : ?>
+        <li>
+            <?= e($pret['emprunteur']) ?> (<?= e($pret['email']) ?>)
+            · sortie : <?= e($pret['date_sortie']) ?>
+            · retour prévu : <?= e($pret['date_retour_prevue']) ?>
+            <?php if (!empty($pret['remarques'])): ?>
+                · remarques : <?= e($pret['remarques']) ?>
+            <?php endif;
+             if (!empty($pret['date_retour_effective'])): ?>
+            . retour effective : <?= e($pret['date_retour_effective']) ?>
+            <?php endif; ?>
+        </li>
+        <?php endforeach; ?>
     </ul>
 </main>
 <footer class="container py-3 border-top mt-auto">

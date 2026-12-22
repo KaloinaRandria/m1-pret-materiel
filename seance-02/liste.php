@@ -2,7 +2,10 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$equipements = $pdo->query('SELECT *
+                                    FROM equipements 
+                                    ORDER BY reference')->fetchAll();
+
 
 ?>
 <!DOCTYPE html>
