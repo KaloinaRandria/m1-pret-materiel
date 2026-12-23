@@ -23,7 +23,7 @@
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="nav-pills navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $page === 'accueil' ? 'active' : '' ?>" <?= $page === 'accueil' ? 'aria-current="page"' : '' ?> href="index.php">Accueil</a></li>
                     <li class="nav-item"><a class="nav-link <?= $page === 'liste' ? 'active' : '' ?>" <?= $page === 'liste' ? 'aria-current="page"' : '' ?> href="liste.php">Équipements</a></li>
                     <li class="nav-item"><a class="nav-link <?= $page === 'formulaire' ? 'active' : '' ?>" <?= $page === 'formulaire' ? 'aria-current="page"' : '' ?> href="formulaire.php">Nouveau prêt</a></li>
                 </ul>

@@ -82,8 +82,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 }
 $titre = 'Nouveau prêt';
 $page = 'formulaire';
+
+require __DIR__ . '/inc/header.php';
 ?>
-<?php require __DIR__ . '/inc/header.php'; ?>
 <main class="container my-5">
     <h2 class="mb-3">Nouveau prêt</h2>
     <?php if (count($erreurs) > 0): ?>

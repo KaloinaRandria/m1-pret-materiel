@@ -24,10 +24,10 @@ require __DIR__ . '/inc/db.php';
         'Prêté' => 'text-bg-warning',
     } ;
 $titre = 'Détail';
-$page = 'detail';
-?>
+$page = 'liste';
 
-<?php require __DIR__ . '/inc/header.php'; ?>
+require __DIR__ . '/inc/header.php';
+?>
 <main class="container my-5">
     <a class="btn btn-secondary" href="liste.php">Retour à la liste</a>
     <div class="card mt-3">
@@ -43,23 +43,31 @@ $page = 'detail';
         </div>
     </div>
     <h2 class="h3 mt-3">Historique des prêts</h2>
-    <ul>
+    <ul class="list-group">
         <?php if(empty($prets)) : ?>
             <p>Aucun prêt</p>
         <?php endif; ?>
 
         <?php foreach ($prets as $pret) : ?>
-        <li>
-            <?= e($pret['emprunteur']) ?> (<?= e($pret['email']) ?>)
-            · sortie : <?= e($pret['date_sortie']) ?>
-            · retour prévu : <?= e($pret['date_retour_prevue']) ?>
-            <?php if (!empty($pret['remarques'])): ?>
-                · remarques : <?= e($pret['remarques']) ?>
-            <?php endif;
-             if (!empty($pret['date_retour_effective'])): ?>
-            . retour effective : <?= e($pret['date_retour_effective']) ?>
-            <?php endif; ?>
-        </li>
+            <li class="list-group-item justify-content-between">
+                <?= e($pret['emprunteur']) ?> (<?= e($pret['email']) ?>)
+                · sortie : <?= e($pret['date_sortie']) ?>
+                · retour prévu : <?= e($pret['date_retour_prevue']) ?>
+                <?php if (!empty($pret['remarques'])): ?>
+                    · remarques : <?= e($pret['remarques']) ?>
+                <?php endif;
+                if (!empty($pret['date_retour_effective'])): ?>
+                    . retour effective : <?= e($pret['date_retour_effective']) ?>
+                <?php endif;
+
+                if ($equipement['etat'] !== 'Disponible' && $pret['date_retour_effective'] == null) : ?>
+                    <!-- la date de retour effective est vide -->
+                    <form method="post" action="retour.php" class="d-inline ms-3">
+                        <input type="hidden" name="pret_id" value="<?= (int) $pret['id']  ?>">
+                        <button class="btn btn-sm btn-success">Enregistrer le retour</button>
+                    </form>
+                <?php endif; ?>
+            </li>
         <?php endforeach; ?>
     </ul>
 </main>

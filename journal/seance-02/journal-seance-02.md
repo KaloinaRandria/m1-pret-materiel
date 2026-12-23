@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse : 
+> Réponse : 34 lignes identique avant la factorisation. Les deux inserent db.php , si le fichier est introuvable , include affiche un `warning` tandis que require un `fatat error`. Php ne retourne pas d'erreur meme si la variable appeler est introuvable , header.php ne trouvait pas `$titre` et `$page` , d'ou les commentaire `@var` au debut.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -80,19 +80,62 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+- **Requête avec concaténation** (copiez la ligne de code) : 
+```php
+$pdo = connecter();
+$q = trim($_GET['q'] ?? '');
+$sql = "SELECT * FROM equipements";
+if ($q !== '') {
+    $sql .= " WHERE designation = '" . $q . "'";
+}
+
+$sql .= " ORDER BY reference";
+$equipements = $pdo->query($sql)->fetchAll();
+```
+  - **Recherche normale** (valeur saisie et résultat) : 
+    - valeur saisie : Caméra , resultat : une seule ligne apparait
+  - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : 
+    - SELECT * FROM equipements WHERE designation = '' OR '1'='1' ORDER BY reference
+    - Affiche tous les lignes d'equipement 
+    - l'apostrophe se ferme , la suite est lue comme `OR '1'='1'`.
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+```php
+$pdo = connecter();
+$q = trim($_GET['q'] ?? '');
+$sql = "SELECT * FROM equipements";
+$parametres = [];
+if ($q !== '') {
+    $sql .= " WHERE designation LIKE ?";
+    $parametres[] = "%$q%";
+}
+$sql .= " ORDER BY reference";
+
+$query = $pdo->prepare($sql);
+$query->execute($parametres);
+$equipements = $query->fetchAll();
+```
+- **Résultat après correction** : 
+  - `' OR '1'='1` retourne 0 ligne
 
 ### Expérience B : faille XSS
 
 - **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
+ ```php
+ <?= $pret['emprunteur'] ?> (<?= e($pret['email']) ?>)
+ ```
+- **Valeur enregistrée** : 
+  - emprunteur : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : 
+  - les equipements contenant l'historique de l'emprunteur `<script>alert('XSS')</script>` ne s'affichent plus 
+- **Explication** : 
+  - sans e() , le navigateur execute le nom de l'emprunteur comme du code.
 - **Correction appliquée et résultat** :
+  - Correction appliquee :
+ ```php
+  <?= e($pret['emprunteur']) ?> (<?= e($pret['email']) ?>)
+``` 
+  - Resultat : 
+    - L'alerte ne s'affiche plus , le nom apparait.
 
 ---
 
@@ -102,10 +145,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) : 
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : Partie 5 / niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 5 min, les variables $titre et $page sont introuvable dans header.php
+- **Prompt envoyé** : titre et page ne sont pas trouver dans header.php , explique moi pourquoi
+- **Réponse retenue** (résumé) : l'avertissement venait de l'editeur mais le code etait correct , l'IA proposait des commentaires @var
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
 - **Apprentissage** (une phrase, avec vos mots) :
@@ -136,8 +179,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A : retour de pret
+- **Démarche suivie** : 
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
 - **Limites constatées** :
 
