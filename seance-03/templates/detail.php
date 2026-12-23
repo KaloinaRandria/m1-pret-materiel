@@ -29,7 +29,7 @@ $page = 'liste';
 require __DIR__ . '/inc/header.php';
 ?>
 <main class="container my-5">
-    <a class="btn btn-secondary" href="liste.php">Retour à la liste</a>
+    <a class="btn btn-secondary" href="../liste.php">Retour à la liste</a>
     <div class="card mt-3">
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center">
@@ -62,7 +62,7 @@ require __DIR__ . '/inc/header.php';
 
                 if ($equipement['etat'] !== 'Disponible' && $pret['date_retour_effective'] == null) : ?>
                     <!-- la date de retour effective est vide -->
-                    <form method="post" action="retour.php" class="d-inline ms-3">
+                    <form method="post" action="../retour.php" class="d-inline ms-3">
                         <input type="hidden" name="pret_id" value="<?= (int) $pret['id']  ?>">
                         <button class="btn btn-sm btn-success">Enregistrer le retour</button>
                     </form>

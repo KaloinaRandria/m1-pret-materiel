@@ -14,7 +14,7 @@ require __DIR__ . '/inc/header.php';
                 <div class="card-body">
                     <h5 class="card-title">Équipements</h5>
                     <p class="card-text">Consulter le matériel et son état</p>
-                    <a href="liste.php" class="btn btn-primary">Voir</a>
+                    <a href="../liste.php" class="btn btn-primary">Voir</a>
                 </div>
             </div>
         </div>
@@ -23,7 +23,7 @@ require __DIR__ . '/inc/header.php';
             <div class="card">
                 <div class="card-body">
                     <h5 class="card-title">Nouveau prêt</h5>
-                    <a href="formulaire.php" class="btn btn-success">Enregistrer le pret</a>
+                    <a href="../formulaire.php" class="btn btn-success">Enregistrer le pret</a>
                 </div>
             </div>
         </div>
