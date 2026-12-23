@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse : 
+> Réponse : 34 lignes identique avant la factorisation. Les deux inserent db.php , si le fichier est introuvable , include affiche un `warning` tandis que require un `fatat error`. Php ne retourne pas d'erreur meme si la variable appeler est introuvable , header.php ne trouvait pas `$titre` et `$page` , d'ou les commentaire `@var` au debut.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -102,10 +102,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) : 
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : Partie 5 / niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 5 min, les variables $titre et $page sont introuvable dans header.php
+- **Prompt envoyé** : titre et page ne sont pas trouver dans header.php , explique moi pourquoi
+- **Réponse retenue** (résumé) : l'avertissement venait de l'editeur mais le code etait correct , l'IA proposait des commentaires @var
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
 - **Apprentissage** (une phrase, avec vos mots) :

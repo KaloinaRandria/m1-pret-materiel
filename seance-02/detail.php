@@ -24,10 +24,10 @@ require __DIR__ . '/inc/db.php';
         'Prêté' => 'text-bg-warning',
     } ;
 $titre = 'Détail';
-$page = 'detail';
-?>
+$page = 'liste';
 
-<?php require __DIR__ . '/inc/header.php'; ?>
+require __DIR__ . '/inc/header.php';
+?>
 <main class="container my-5">
     <a class="btn btn-secondary" href="liste.php">Retour à la liste</a>
     <div class="card mt-3">

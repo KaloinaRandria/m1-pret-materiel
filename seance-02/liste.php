@@ -8,8 +8,9 @@ $equipements = $pdo->query('SELECT *
 
 $titre = 'Équipements';
 $page = 'liste';
+
+require __DIR__ . '/inc/header.php';
 ?>
-<?php require __DIR__ . '/inc/header.php'; ?>
 <main class="container my-5">
         <h2 class="mb-3">Équipements</h2>
         <table class="table table-striped table-hover">
