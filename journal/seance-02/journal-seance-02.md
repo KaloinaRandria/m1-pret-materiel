@@ -80,11 +80,47 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+- **Requête avec concaténation** (copiez la ligne de code) : 
+```php
+$pdo = connecter();
+$q = trim($_GET['q'] ?? '');
+$sql = "SELECT * FROM equipements";
+if ($q !== '') {
+    $sql .= " WHERE designation = '" . $q . "'";
+}
+
+$sql .= " ORDER BY reference";
+$equipements = $pdo->query($sql)->fetchAll();
+```
+  - **Recherche normale** (valeur saisie et résultat) : 
+    - valeur saisie : Caméra , resultat : une seule ligne apparait
+  - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : 
+    - SELECT * FROM equipements WHERE designation = '' OR '1'='1' ORDER BY reference
+    - Affiche tous les lignes d'equipement 
+    - l'apostrophe se ferme , la suite est lue comme `OR '1'='1'`.
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+```php
+$pdo = connecter();
+
+$q = trim($_GET['q'] ?? '');
+
+$sql = "SELECT * FROM equipements";
+
+$parametres = [];
+
+if ($q !== '') {
+$sql .= " WHERE designation = ?";
+$parametres[] = $q;
+}
+
+$sql .= " ORDER BY reference";
+
+$query = $pdo->prepare($sql);
+$query->execute($parametres);
+$equipements = $query->fetchAll();
+```
+- **Résultat après correction** : 
+  - `' OR '1'='1` retourne 0 ligne
 
 ### Expérience B : faille XSS
 

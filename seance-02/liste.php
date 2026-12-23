@@ -2,9 +2,18 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT *
-                                    FROM equipements 
-                                    ORDER BY reference')->fetchAll();
+$q = trim($_GET['q'] ?? '');
+$sql = "SELECT * FROM equipements";
+$parametres = [];
+if ($q !== '') {
+    $sql .= " WHERE designation = ?";
+    $parametres[] = $q;
+}
+$sql .= " ORDER BY reference";
+
+$query = $pdo->prepare($sql);
+$query->execute($parametres);
+$equipements = $query->fetchAll();
 
 $titre = 'Équipements';
 $page = 'liste';
@@ -13,6 +22,12 @@ require __DIR__ . '/inc/header.php';
 ?>
 <main class="container my-5">
         <h2 class="mb-3">Équipements</h2>
+
+        <form method="get" action="liste.php" class="d-flex gap-2 mb-3">
+            <input type="search" name="q" class="form-control" value="<?= e($q) ?>">
+            <button class="btn btn-primary">Rechercher</button>
+        </form>
+
         <table class="table table-striped table-hover">
             <thead>
             <tr>
