@@ -44,7 +44,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Sans rtrim, la route /equipements est trouvée, mais /equipements/ est introuvable, car le motif #^/equipements$# exige que le chemin se termine juste après equipements : la barre finale empêche la correspondance. Avec rtrim, la barre finale est retirée.
+
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
