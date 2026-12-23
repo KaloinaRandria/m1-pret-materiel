@@ -101,18 +101,13 @@ $equipements = $pdo->query($sql)->fetchAll();
 - **Correction appliquée** (copiez la ligne de code) :
 ```php
 $pdo = connecter();
-
 $q = trim($_GET['q'] ?? '');
-
 $sql = "SELECT * FROM equipements";
-
 $parametres = [];
-
 if ($q !== '') {
-$sql .= " WHERE designation = ?";
-$parametres[] = $q;
+    $sql .= " WHERE designation LIKE ?";
+    $parametres[] = "%$q%";
 }
-
 $sql .= " ORDER BY reference";
 
 $query = $pdo->prepare($sql);
@@ -125,10 +120,22 @@ $equipements = $query->fetchAll();
 ### Expérience B : faille XSS
 
 - **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
+ ```php
+ <?= $pret['emprunteur'] ?> (<?= e($pret['email']) ?>)
+ ```
+- **Valeur enregistrée** : 
+  - emprunteur : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : 
+  - les equipements contenant l'historique de l'emprunteur `<script>alert('XSS')</script>` ne s'affichent plus 
+- **Explication** : 
+  - sans e() , le navigateur execute le nom de l'emprunteur comme du code.
 - **Correction appliquée et résultat** :
+  - Correction appliquee :
+ ```php
+  <?= e($pret['emprunteur']) ?> (<?= e($pret['email']) ?>)
+``` 
+  - Resultat : 
+    - L'alerte ne s'affiche plus , le nom apparait.
 
 ---
 
@@ -172,8 +179,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A : retour de pret
+- **Démarche suivie** : 
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
 - **Limites constatées** :
 
