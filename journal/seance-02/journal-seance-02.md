@@ -33,9 +33,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 11h10| 1 | Completer le schema.sql et inc/db.php . Completer init.php puis lancer la commande `php init.php`| Completion de db.php | Documentation officielle de php SQLite https://www.php.net/manual/fr/ref.pdo-sqlite.connection.php https://www.php.net/manual/fr/pdo.exec.php|
 | 15h09| 2 | Dynamisation de la page liste.php : tableau des equipements, badge dynamique pour les etats en utilisant la fonction `match()` de php| dynamisation de la `class` de badge de etat|Documentation officielle de php https://www.php.net/manual/fr/control-structures.match.php |
-| | 3 | | | https://www.php.net/manual/fr/reserved.variables.server.php|
-| | 4 | | | |
-| | 5 | | | |
+| 21hł4| 3 | Utilisation de GET et POST dans le formulaire.php.Validation cote serveur et affichage des erreurs. Transaction : INSERT/UPDATE , redirection vers liste.php si enregistrement reussi| | https://www.php.net/manual/fr/reserved.variables.server.php|
+| 22h54| 4 | Dynamisation de detail.php : ref , designation ,etat . Affichage de l'historique de pret par la date la plus recente. | | |
+| 23h19| 5 | Refactorisation : header/footer| la navigation variable| Ajout de la variable `$page` et `$titre` pour chaque page.|
 | | 6 | | | |
 | | 7 | | | |
 
@@ -51,11 +51,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Sans redirection , l'actualisation permet de re transmettre le formulaire au serveur pour une deuxieme insertion.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -187,19 +187,19 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
 - [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
