@@ -6,8 +6,8 @@ $q = trim($_GET['q'] ?? '');
 $sql = "SELECT * FROM equipements";
 $parametres = [];
 if ($q !== '') {
-    $sql .= " WHERE designation = ?";
-    $parametres[] = $q;
+    $sql .= " WHERE designation LIKE ?";
+    $parametres[] = "%$q%";
 }
 $sql .= " ORDER BY reference";
 
