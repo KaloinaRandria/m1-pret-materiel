@@ -33,7 +33,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 20h16| 1 | creation de index.php dans le dossier `/public`. Creation de helpers.php avec la fonction `chemin_courant()` pour enleve la `/` a la fin d'un chemin puis tester si la route est trouvee ou pas en utilisant cette fonction  | Le test pour voir la difference avec ou sans la fonction chemin_courant| Dans index.php : ``` require __DIR__ . '/../src/helpers.php'; echo 'chemin_courant : ' . chemin_courant() . "\n"; echo 'Route liste    : ' . (preg_match('#^/equipements$#', chemin_courant()) ? 'trouvée' : 'introuvable') . "\n";```|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
