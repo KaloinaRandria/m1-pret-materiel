@@ -1,7 +1,6 @@
 <?php
 function action_accueil(): void {
-    vue('accueil', ['nom' => 'Kaloina'], 'Accueil');
-//    echo 'action_accueil';
+    vue('accueil', [], 'Accueil');
 }
 
 function action_liste(): void {
