@@ -4,19 +4,142 @@ function action_accueil(): void {
 }
 
 function action_liste(): void {
-    echo 'action_liste';
+    $pdo = connecter();
+    $q = $_GET['q'] ?? '';
+    $q = is_string($q) ? trim($q) : '';
+
+    $sql = "SELECT * 
+FROM equipements";
+    $parametres = [];
+    if ($q !== '') {
+        $sql .= " WHERE designation LIKE ?";
+        $parametres[] = "%$q%";
+    }
+    $sql .= " ORDER BY reference";
+
+    $query = $pdo->prepare($sql);
+    $query->execute($parametres);
+    $equipements = $query->fetchAll();
+
+    vue('liste', ['q'=>$q , 'equipements'=>$equipements], 'Équipements');
 }
 
 function action_detail(int $id): void {
-    echo 'action_detail : ' . $id;
+    $pdo = connecter();
+    $requete = $pdo->prepare("SELECT * 
+                                FROM equipements 
+                                WHERE id = ?");
+    $requete->execute([$id]);
+    $equipement = $requete->fetch();
+
+    if ($equipement === false) {
+        erreur(404,'Équipement introuvable');
+    }
+
+    $requete_historique = $pdo->prepare("SELECT * 
+                                            FROM prets 
+                                            WHERE equipement_id = ? 
+                                            ORDER BY date_sortie DESC ");
+    $requete_historique->execute([$id]);
+    $prets = $requete_historique->fetchAll();
+
+    $classe = classe_etat($equipement['etat']);
+
+    vue('detail', ['equipement'=>$equipement,'prets'=>$prets, 'classe'=>$classe], 'Détail');
 }
 
 function action_formulaire(): void {
-    echo 'action_formulaire';
+    $pdo = connecter();
+    $equipements = $pdo->query("SELECT * 
+                                    FROM equipements 
+                                    WHERE etat = 'Disponible' 
+                                    ORDER BY reference")->fetchAll();
+
+    vue('formulaire', ['equipements'=>$equipements], 'Nouveau prêt');
 }
 
 function action_enregistrer(): void {
-    echo 'action_enregistrer';
+    $pdo = connecter();
+    $equipement_id = (int) ($_GET['equipement'] ?? 0);
+    $emprunteur = '';
+    $email = '';
+    $date_sortie = '';
+    $retour_prevu = '';
+    $remarque = '';
+    $erreurs = [];
+
+        $emprunteur = trim($_POST['emprunteur'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $equipement_id = (int) ($_POST['equipement'] ?? 0);
+        $date_sortie = trim($_POST['date_sortie'] ?? '');
+        $retour_prevu = trim($_POST['date_retour'] ?? '');
+        $remarque = trim($_POST['remarques'] ?? '');
+        if (empty($emprunteur)) {
+            $erreurs[] = "nom de l'emprunteur est obligatoire";
+        }
+        if (empty($email)) {
+            $erreurs[] = "email est obligatoire";
+        }
+        if (empty($date_sortie)) {
+            $erreurs[] = "date de sortie est obligatoire";
+        }
+        if (empty($retour_prevu)) {
+            $erreurs[] = "retour prevu est obligatoire";
+        }
+        if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs[] = "email n'est pas valide";
+        }
+        if (!empty($retour_prevu) && $date_sortie > $retour_prevu) {
+            $erreurs[] = "date de sortie plus grand que retour prevu";
+        }
+
+
+        $requete = $pdo->prepare("SELECT * FROM equipements WHERE id = ? AND etat = 'Disponible'");
+        $requete->execute([$equipement_id]);
+        $equipement = $requete->fetch();
+        if ($equipement === false) {
+            $erreurs[] = "équipement non disponible";
+        }
+
+        if (empty($erreurs)) {
+            try {
+                $pdo->beginTransaction();
+                $insert_prets = $pdo->prepare("INSERT INTO prets (
+                   equipement_id,
+                   emprunteur,
+                   email,
+                   date_sortie,
+                   date_retour_prevue,
+                   remarques)
+            VALUES(?,?,?,?,?,?)");
+                $insert_prets->execute([$equipement_id,
+                    $emprunteur,
+                    $email,
+                    $date_sortie,
+                    $retour_prevu,
+                    $remarque]);
+
+                $maj_etat = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ?");
+                $maj_etat->execute([$equipement_id]);
+
+                $pdo->commit();
+
+                header("Location: detail.php?id=" . $equipement_id);
+                exit();
+            } catch (Exception $e) {
+                $pdo->rollback();
+                throw $e;
+            }
+        }
+    vue('formulaire',
+        ['equipement_id'=>equipement_id,
+        'emprunteur'=>$emprunteur,
+        'email'=>$email,
+        'date_sortie'=>$date_sortie,
+        'retour_prevu'=>$retour_prevu,
+        'remarque'=>$remarque,
+        'erreurs'=>$erreurs],
+        'Formulaire');
 }
 
 function action_retour(int $id): void {

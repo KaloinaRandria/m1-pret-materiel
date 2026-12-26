@@ -1,90 +1,3 @@
-<?php
-require __DIR__ . '/inc/db.php';
-$pdo = connecter();
-
-$equipements = $pdo->query("SELECT * 
-                                    FROM equipements 
-                                    WHERE etat = 'Disponible' 
-                                    ORDER BY reference")->fetchAll();
-$equipement_id = (int) ($_GET['equipement'] ?? 0);
-
-$emprunteur = '';
-$email = '';
-$date_sortie = '';
-$retour_prevu = '';
-$remarque = '';
-$erreurs = [];
-
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $emprunteur = trim($_POST['emprunteur'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $equipement_id = (int) ($_POST['equipement'] ?? 0);
-    $date_sortie = trim($_POST['date_sortie'] ?? '');
-    $retour_prevu = trim($_POST['date_retour'] ?? '');
-    $remarque = trim($_POST['remarques'] ?? '');
-    if (empty($emprunteur)) {
-        $erreurs[] = "nom de l'emprunteur est obligatoire";
-    }
-    if (empty($email)) {
-        $erreurs[] = "email est obligatoire";
-    }
-    if (empty($date_sortie)) {
-        $erreurs[] = "date de sortie est obligatoire";
-    }
-    if (empty($retour_prevu)) {
-        $erreurs[] = "retour prevu est obligatoire";
-    }
-    if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreurs[] = "email n'est pas valide";
-    }
-    if (!empty($retour_prevu) && $date_sortie > $retour_prevu) {
-        $erreurs[] = "date de sortie plus grand que retour prevu";
-    }
-
-
-    $requete = $pdo->prepare("SELECT * FROM equipements WHERE id = ? AND etat = 'Disponible'");
-    $requete->execute([$equipement_id]);
-    $equipement = $requete->fetch();
-    if ($equipement === false) {
-        $erreurs[] = "équipement non disponible";
-    }
-
-    if (empty($erreurs)) {
-        try {
-            $pdo->beginTransaction();
-            $insert_prets = $pdo->prepare("INSERT INTO prets (
-                   equipement_id,
-                   emprunteur,
-                   email,
-                   date_sortie,
-                   date_retour_prevue,
-                   remarques)
-            VALUES(?,?,?,?,?,?)");
-            $insert_prets->execute([$equipement_id,
-                    $emprunteur,
-                    $email,
-                    $date_sortie,
-                    $retour_prevu,
-                    $remarque]);
-
-            $maj_etat = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ?");
-            $maj_etat->execute([$equipement_id]);
-
-            $pdo->commit();
-
-            header("Location: detail.php?id=" . $equipement_id);
-            exit();
-        } catch (Exception $e) {
-            $pdo->rollback();
-            throw $e;
-        }
-    }
-}
-$titre = 'Nouveau prêt';
-$page = 'formulaire';
-
-require __DIR__ . '/inc/header.php';
-?>
 <main class="container my-5">
     <h2 class="mb-3">Nouveau prêt</h2>
     <?php if (count($erreurs) > 0): ?>
@@ -97,7 +10,7 @@ require __DIR__ . '/inc/header.php';
         </div>
     <?php endif; ?>
 
-    <form action="formulaire.php" method="post">
+    <form action="<?= e(url('/prets/nouveau'))?>" method="post">
         <div class="mb-3">
             <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
             <input type="text" class="form-control" id="emprunteur" name="emprunteur" value="<?= e($emprunteur) ?>" required>
@@ -139,4 +52,3 @@ require __DIR__ . '/inc/header.php';
         <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
     </form>
 </main>
-<?php require __DIR__ . '/inc/footer.php'; ?>

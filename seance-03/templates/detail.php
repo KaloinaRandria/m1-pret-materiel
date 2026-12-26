@@ -1,35 +1,5 @@
-<?php
-require __DIR__ . '/inc/db.php';
-
-    $pdo = connecter();
-    $equipement_id = filter_var( $_GET['id'] ?? 0 ,FILTER_VALIDATE_INT);
-
-    $requete = $pdo->prepare("SELECT * FROM equipements WHERE id = ?");
-    $requete->execute([$equipement_id]);
-    $equipement = $requete->fetch();
-
-    if ($equipement === false) {
-        http_response_code(404);
-        echo "equipement introuvable";
-        exit();
-    }
-
-    $requete_historique = $pdo->prepare("SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC ");
-    $requete_historique->execute([$equipement_id]);
-    $prets = $requete_historique->fetchAll();
-
-    $classe = match ($equipement['etat']) {
-        'Disponible' => 'text-bg-success',
-        'En panne' => 'text-bg-danger',
-        'Prêté' => 'text-bg-warning',
-    } ;
-$titre = 'Détail';
-$page = 'liste';
-
-require __DIR__ . '/inc/header.php';
-?>
 <main class="container my-5">
-    <a class="btn btn-secondary" href="../liste.php">Retour à la liste</a>
+    <a class="btn btn-secondary" href="<?= e(url('/equipements'))?>">Retour à la liste</a>
     <div class="card mt-3">
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center">
@@ -38,7 +8,7 @@ require __DIR__ . '/inc/header.php';
             </div>
 
             <?php if ($equipement['etat'] == 'Disponible') : ?>
-                <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>" class="btn btn-primary mt-3">Emprunter</a>
+                <a href="<?= e(url('/prets/nouveau?equipement=')) . $equipement['id'] ?>" class="btn btn-primary mt-3">Emprunter</a>
             <?php endif; ?>
         </div>
     </div>
@@ -62,8 +32,7 @@ require __DIR__ . '/inc/header.php';
 
                 if ($equipement['etat'] !== 'Disponible' && $pret['date_retour_effective'] == null) : ?>
                     <!-- la date de retour effective est vide -->
-                    <form method="post" action="../retour.php" class="d-inline ms-3">
-                        <input type="hidden" name="pret_id" value="<?= (int) $pret['id']  ?>">
+                    <form method="post" action="<?= e(url('/prets/' . $pret['id'] . '/retour')) ?>" class="d-inline ms-3">
                         <button class="btn btn-sm btn-success">Enregistrer le retour</button>
                     </form>
                 <?php endif; ?>
@@ -71,4 +40,4 @@ require __DIR__ . '/inc/header.php';
         <?php endforeach; ?>
     </ul>
 </main>
-<?php require __DIR__ . '/inc/footer.php'; ?>
+
