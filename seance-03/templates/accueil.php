@@ -1,1 +1,2 @@
-<?php
+<?php ?>
+<p>Bonjour <?= e($nom) ?></p>

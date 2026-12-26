@@ -1,1 +1,3 @@
-<?php
+<?php ?>
+
+<h1><?= e($titre) ?></h1> <?= $contenu ?>

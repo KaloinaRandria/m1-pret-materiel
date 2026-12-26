@@ -16,3 +16,29 @@ function erreur($code , $message) {
     echo $code . ': ' . $message;
     exit;
 }
+
+function classe_etat(string $etat) : string {
+    $classe = match ($etat) {
+        'Disponible' => 'text-bg-success',
+        'En panne' => 'text-bg-danger',
+        'Prêté' => 'text-bg-warning',
+        default => 'text-bg-secondary',
+    };
+    return $classe;
+}
+function url(string $chemin) : string {
+    return $chemin;
+}
+
+function vue($gabarit, $donnees, $titre) : void {
+    extract($donnees);
+    ob_start();
+    require RACINE . '/templates/' . $gabarit . '.php';
+    $contenu = ob_get_clean();
+    require RACINE . '/templates/layout.php';
+}
+
+function rediriger(string $chemin) : void {
+    header('Location: ' . url($chemin));
+    exit();
+}

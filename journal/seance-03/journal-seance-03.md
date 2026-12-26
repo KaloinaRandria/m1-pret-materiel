@@ -49,7 +49,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : `...` signifie que les valeurs du tableau envoyer par array_map devient les arguments de la fonction dont le nom est dans $action. On evoque 404 si la page est introuvable , Mais 405 quand la methode (GET ou POST) est incorrecte. 
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 

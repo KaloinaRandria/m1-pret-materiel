@@ -1,13 +1,14 @@
 <?php
 function action_accueil(): void {
-    echo 'action_accueil';
+    vue('accueil', ['nom' => 'Kaloina'], 'Accueil');
+//    echo 'action_accueil';
 }
 
 function action_liste(): void {
     echo 'action_liste';
 }
 
-function action_detail($id): void {
+function action_detail(int $id): void {
     echo 'action_detail : ' . $id;
 }
 
@@ -19,6 +20,6 @@ function action_enregistrer(): void {
     echo 'action_enregistrer';
 }
 
-function action_retour(): void {
+function action_retour(int $id): void {
     echo 'action_retour';
 }
