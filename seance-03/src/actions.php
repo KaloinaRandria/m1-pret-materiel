@@ -50,23 +50,31 @@ function action_detail(int $id): void {
 
 function action_formulaire(): void {
     $pdo = connecter();
-    $equipements = $pdo->query("SELECT * 
-                                    FROM equipements 
-                                    WHERE etat = 'Disponible' 
-                                    ORDER BY reference")->fetchAll();
-
-    vue('formulaire', ['equipements'=>$equipements], 'Nouveau prêt');
-}
-
-function action_enregistrer(): void {
-    $pdo = connecter();
+    $erreurs = [];
     $equipement_id = (int) ($_GET['equipement'] ?? 0);
     $emprunteur = '';
     $email = '';
     $date_sortie = '';
     $retour_prevu = '';
     $remarque = '';
+    $equipements = $pdo->query("SELECT * 
+                                    FROM equipements 
+                                    WHERE etat = 'Disponible' 
+                                    ORDER BY reference")->fetchAll();
+
+    vue('formulaire', ['equipements'=>$equipements,
+        'equipement_id'=>$equipement_id,
+        'emprunteur'=>$emprunteur,
+        'email'=>$email,
+        'date_sortie'=>$date_sortie,
+        'retour_prevu'=>$retour_prevu,
+        'remarque'=>$remarque,'erreurs'=>$erreurs], 'Nouveau prêt');
+}
+
+function action_enregistrer(): void {
+    $pdo = connecter();
     $erreurs = [];
+    $equipement_id = (int) ($_GET['equipement'] ?? 0);
 
         $emprunteur = trim($_POST['emprunteur'] ?? '');
         $email = trim($_POST['email'] ?? '');
@@ -96,6 +104,7 @@ function action_enregistrer(): void {
 
         $requete = $pdo->prepare("SELECT * FROM equipements WHERE id = ? AND etat = 'Disponible'");
         $requete->execute([$equipement_id]);
+
         $equipement = $requete->fetch();
         if ($equipement === false) {
             $erreurs[] = "équipement non disponible";
@@ -124,22 +133,25 @@ function action_enregistrer(): void {
 
                 $pdo->commit();
 
-                header("Location: detail.php?id=" . $equipement_id);
-                exit();
+                rediriger('/equipements/' . $equipement_id);
             } catch (Exception $e) {
                 $pdo->rollback();
                 throw $e;
             }
         }
+    $equipements = $pdo->query("SELECT * 
+                                FROM equipements 
+                                WHERE etat = 'Disponible' 
+                                ORDER BY reference")->fetchAll();
     vue('formulaire',
-        ['equipement_id'=>equipement_id,
+        ['equipements'=>$equipements, 'equipement_id'=>$equipement_id,
         'emprunteur'=>$emprunteur,
         'email'=>$email,
         'date_sortie'=>$date_sortie,
         'retour_prevu'=>$retour_prevu,
         'remarque'=>$remarque,
         'erreurs'=>$erreurs],
-        'Formulaire');
+        'Nouveau prêt');
 }
 
 function action_retour(int $id): void {
