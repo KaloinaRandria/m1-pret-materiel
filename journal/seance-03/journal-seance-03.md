@@ -33,7 +33,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 20h16| 1 | creation de index.php dans le dossier `/public`. Creation de helpers.php avec la fonction `chemin_courant()` pour enleve la `/` a la fin d'un chemin puis tester si la route est trouvee ou pas en utilisant cette fonction  | Le test pour voir la difference avec ou sans la fonction chemin_courant| Dans index.php : ``` require __DIR__ . '/../src/helpers.php'; echo 'chemin_courant : ' . chemin_courant() . "\n"; echo 'Route liste    : ' . (preg_match('#^/equipements$#', chemin_courant()) ? 'trouvée' : 'introuvable') . "\n";```|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -44,19 +44,20 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Sans rtrim, la route /equipements est trouvée, mais /equipements/ est introuvable, car le motif #^/equipements$# exige que le chemin se termine juste après equipements : la barre finale empêche la correspondance. Avec rtrim, la barre finale est retirée.
+
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : `...` signifie que les valeurs du tableau envoyer par array_map devient les arguments de la fonction dont le nom est dans $action. On evoque 404 si la page est introuvable , Mais 405 quand la methode (GET ou POST) est incorrecte. 
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : 1 seul fichiers accessible depuis le navigateur (index.php). Avant, on ecrit require a chaque page , maintenant , on le fait qu'une seule fois dans index.php
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Quand les fichiers etaient public , le navigateur peux telecharger les fichiers on ecrivant juste le lien http://localhost:8000/pret.sqlite. Maintenant il redirige vers la page d'erreur 404 page introuvable.
 
 ---
 
@@ -64,15 +65,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | page d'accueil| |
+| `GET /equipements/` | Liste equipement| |
+| `GET /equipements/3?q=x` | detail equipement avec id=3| |
+| `GET /equipements/999` | 404 equipement introuvable| |
+| `GET /equipements/abc` | 404 Page introuvable| |
+| `POST /equipements` | 405 methode non autorise| |
+| `GET /prets/3/retour` | 405 methode non autorise| |
+| `POST /prets/3/retour` (prêt déjà rendu) | 302 found| |
+| `GET /index.php` | 404 page introuvable| |
 
 ---
 
