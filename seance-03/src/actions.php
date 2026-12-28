@@ -154,11 +154,6 @@ function action_enregistrer(): void {
 }
 
 function action_retour(int $id): void {
-
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-       erreur(405,'Méthode non autorisée');
-    }
-
     $pdo = connecter();
     $requete = $pdo->prepare("SELECT * FROM prets WHERE id = ?");
     $requete->execute([$id]);

@@ -13,7 +13,8 @@ function e(?string $texte): string
 
 function erreur($code , $message) {
     http_response_code($code);
-    echo $code . ': ' . $message;
+    vue('erreur',['code'=>$code,
+        'message'=>$message],'Erreur');
     exit;
 }
 
