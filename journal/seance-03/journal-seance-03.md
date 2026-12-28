@@ -53,11 +53,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : 1 seul fichiers accessible depuis le navigateur (index.php). Avant, on ecrit require a chaque page , maintenant , on le fait qu'une seule fois dans index.php
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Quand les fichiers etaient public , le navigateur peux telecharger les fichiers on ecrivant juste le lien http://localhost:8000/pret.sqlite. Maintenant il redirige vers la page d'erreur 404 page introuvable.
 
 ---
 
@@ -65,15 +65,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | page d'accueil| |
+| `GET /equipements/` | Liste equipement| |
+| `GET /equipements/3?q=x` | detail equipement avec id=3| |
+| `GET /equipements/999` | 404 equipement introuvable| |
+| `GET /equipements/abc` | 404 Page introuvable| |
+| `POST /equipements` | 405 methode non autorise| |
+| `GET /prets/3/retour` | 405 methode non autorise| |
+| `POST /prets/3/retour` (prêt déjà rendu) | 302 found| |
+| `GET /index.php` | 404 page introuvable| |
 
 ---
 
