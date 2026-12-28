@@ -74,7 +74,6 @@ function action_formulaire(): void {
 function action_enregistrer(): void {
     $pdo = connecter();
     $erreurs = [];
-    $equipement_id = (int) ($_GET['equipement'] ?? 0);
 
         $emprunteur = trim($_POST['emprunteur'] ?? '');
         $email = trim($_POST['email'] ?? '');
@@ -155,5 +154,40 @@ function action_enregistrer(): void {
 }
 
 function action_retour(int $id): void {
-    echo 'action_retour';
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+       erreur(405,'Méthode non autorisée');
+    }
+
+    $pdo = connecter();
+    $requete = $pdo->prepare("SELECT * FROM prets WHERE id = ?");
+    $requete->execute([$id]);
+    $pret = $requete->fetch();
+
+    if ($pret === false) {
+        erreur(404,'Prêt introuvable');
+    }
+
+    $date_retour = date('Y-m-d');
+
+    if (empty($pret['date_retour_effective'])) {
+        try {
+            $pdo->beginTransaction();
+            $maj_pret = $pdo->prepare("UPDATE prets 
+            SET date_retour_effective = ? 
+            WHERE id = ?");
+            $maj_pret->execute([$date_retour, $pret['id']]);
+
+            $maj_etat_equipement = $pdo->prepare("UPDATE equipements
+            SET etat = 'Disponible' 
+            WHERE id = ?");
+            $maj_etat_equipement->execute([$pret['equipement_id']]);
+
+            $pdo->commit();
+        } catch (Exception $e) {
+            $pdo->rollback();
+            throw $e;
+        }
+    }
+    rediriger('/equipements/' . $pret['equipement_id']);
 }
