@@ -34,10 +34,16 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 20h16| 1 | creation de index.php dans le dossier `/public`. Creation de helpers.php avec la fonction `chemin_courant()` pour enleve la `/` a la fin d'un chemin puis tester si la route est trouvee ou pas en utilisant cette fonction  | Le test pour voir la difference avec ou sans la fonction chemin_courant| Dans index.php : ``` require __DIR__ . '/../src/helpers.php'; echo 'chemin_courant : ' . chemin_courant() . "\n"; echo 'Route liste    : ' . (preg_match('#^/equipements$#', chemin_courant()) ? 'trouvée' : 'introuvable') . "\n";```|
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| 21h29| 2 | Constantes `RACINE`, `DB_FILE` et `NOM_APPLICATION` dans config.php. Une seule connexion a la base dans db.php avec `static $pdo`. Deplacement de la fonction `e()` dans helpers.php | | |
+| 23h18| 2 | Table des routes dans routes.php, fonction `repartir()` dans router.php avec les erreurs 404 et 405, actions provisoires qui affichent leur nom pour tester les routes | | |
+| 26/12 13h17| 3 | Fonctions `vue()`, `rediriger()`, `url()` et `classe_etat()` dans helpers.php. Test de `vue()` avec la page d'accueil. Deplacement de style.css dans `public/css` | | |
+| 26/12 17h18| 3 | Page d'accueil complete avec le gabarit commun layout.php (menu et pied de page) | | |
+| 26/12 18h30| 3 | Migration de la liste, du detail et du formulaire : le SQL passe dans actions.php, les gabarits ne gardent que l'affichage | `action_enregistrer` ne fonctionne pas encore | Corrige le 28/12 (ligne suivante) |
+| 28/12 12h01| 3 | `action_enregistrer` fonctionne | Variables manquantes dans la vue formulaire et `$` oublie devant `equipement_id` | Envoyer toutes les variables a la vue (`equipements`, `erreurs`, valeurs saisies) et utiliser `rediriger()` apres l'enregistrement |
+| 28/12 15h44| 3 | Migration de retour.php dans `action_retour`, suppression de `inc/header.php`, `inc/footer.php` et retour.php | | |
+| 28/12 15h58| 3 | Les erreurs s'affichent avec le gabarit erreur.php au lieu de `echo` | | |
+| 28/12 21h19| 4 | Tests du routeur : resultats notes dans la section 3 | | |
+| 28/12 21h19| 5 | Reponse a la question sur l'exposition de `pret.sqlite` dans `public/` | | |
 | | 6 | | | |
 
 ### Questions posées par le TP

@@ -33,9 +33,13 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+| 28/12 22h01| Mise en place | Copie de `seance-03/` en `seance-04/` et ajout du journal | | |
+| 28/12 22h19| Mise en place | Nouvelle arborescence : dossiers `app/Core`, `app/Models`, `app/Controllers`, `config` et `tests`. Deplacement de router.php, helpers.php, config.php et routes.php | | |
+| 29/12 08h21| 1 | Classe `Database` avec la connexion dans une propriete statique. Modele `Equipement` : `trouver()`, `tous()`, `disponibles()`, `estDisponible()`, `decompte()`. init.php et schema.sql remis a la racine de `seance-04/` | | |
+| 29/12 10h54| 1 | Correction de config.php et init.php | `RACINE` pointait vers le mauvais dossier et init.php appelait encore `connecter()`, qui n'existe plus | `RACINE = __DIR__ . '/..'` et `Database::connexion()` |
+| 29/12 15h14| 2 | Chargeur automatique dans autoload.php, nouveau `public/index.php`, script essai.php pour tester `Equipement::tous()` | | |
+| 29/12 15h14| 3 | Classes `Request`, `Controller` et `Router`. `AccueilController` et `EquipementController` avec leurs routes. Modele `Pret` : `deEquipement()`, `valider()`, `enregistrer()`, `rendre()`. Vues deplacees dans `app/Views` | `PretController` pas encore termine | Termine au commit de 22h36 (ligne suivante) |
+| 29/12 22h36| 3 | `PretController` : `formulaire()`, `enregistrer()`, `retour()` et leurs trois routes. Tri par reference dans `disponibles()` | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -44,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : static signifie que la methode appartient a la classe. On peux appeler une methode static sans instancier l'objet. La connexion est ouverte une seule fois. 
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
@@ -52,11 +56,12 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : erreur est public car elle c'est la seule methode appeler en dehors de controller pour les 404 et 405. 
+> Les controllers devient courts , regles et contrainte centraliser
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : la partie controller , routeur ne peux pas etre tester car ils sont dependant des requetes
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
