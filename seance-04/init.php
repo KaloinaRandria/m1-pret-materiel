@@ -1,6 +1,6 @@
 <?php
-require __DIR__ . '/src/db.php';
-require __DIR__ . '/src/config.php';
+require __DIR__ . '/app/Core/Database.php';
+require __DIR__ . '/config/config.php';
 
 if (!is_dir(dirname(DB_FILE))) {
     mkdir(dirname(DB_FILE), 0777, true);
