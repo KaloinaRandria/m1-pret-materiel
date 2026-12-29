@@ -29,7 +29,7 @@ class Equipement
 
     public static function disponibles(): array|false {
         $etat = 'Disponible';
-        $sql = 'SELECT * FROM equipements WHERE etat = ?';
+        $sql = 'SELECT * FROM equipements WHERE etat = ? ORDER BY reference';
 
         $stmt = Database::connexion()->prepare($sql);
         $stmt->execute([$etat]);
