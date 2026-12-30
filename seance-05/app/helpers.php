@@ -23,3 +23,15 @@ function classe_etat(string $etat) : string {
 function url(string $chemin) : string {
     return $chemin;
 }
+
+function afficher(string $gabarit, array $donnees, string $titre): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre]);
+}
+function erreur(int $code, string $message): void
+{
+    http_response_code($code);
+    afficher('erreur', ['code'=>$code, 'message'=>$message], 'Erreur');
+    exit;
+}
