@@ -36,8 +36,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | | 1 | Section `autoload` ajoutée dans `composer.json` (`App\` vers `app/`), puis `composer dump-autoload`. `app/autoload.php` supprimé et remplacé par `vendor/autoload.php` dans `public/index.php`, `init.php` et `tests/modeles.php`. `vendor/` ajouté au `.gitignore` | Clé `PSR-4` refusée par Composer, puis constante `RACINE` utilisée avant sa définition dans `public/index.php` | Clé écrite `psr-4`, et `config.php` chargé avec `__DIR__` |
 | | 2 | `public/index.php` démarre Flight. Trois routes déclarées dans `config/routes.php`. Fonctions `afficher()` et `erreur()` ajoutées dans `app/helpers.php`. `AccueilController` et `EquipementController` transformés en classes simples. `Router.php` et `Request.php` supprimés | Les pages répondaient 500 : les contrôleurs héritaient encore de `Controller`, puis `detail()` refusait l'identifiant | Retrait de `extends Controller`, puis `string $id` converti avec `(int)` dans `detail()` |
 | | 3 | Trois routes `/prets/...` ajoutées. `PretController` migré : lecture avec `Flight::request()->query` et `->data`, redirection avec `Flight::redirect()`. Page introuvable avec `Flight::map('notFound', ...)`. `chemin_courant()` utilise `Flight::request()->url`. `app/Core/Controller.php` supprimé | `/prets/nouveau` répondait 404. Un nom composé seulement d'espaces était accepté. Après `Flight::redirect()`, la méthode continuait | Route déclarée dans `config/routes.php`. `trim()` sur chaque champ texte, car Flight ne le fait pas. `return;` après la redirection |
-| | 4 | | | |
-| | 5 | | | |
+| | 4 | Tableau de comparaison entre le code de la séance 4 et Flight, puis conclusion | | |
+| | 5 | Lecture de `Route.php`, `Router.php` et `Engine.php` dans `vendor/flightphp/core/flight/`. Comparaison des réponses de la séance 4 et de Flight avec `curl -i` | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -57,13 +57,33 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 >
 > Un paramètre d'URL est toujours une chaîne : Flight transmet `'2'` et non `2`. L'appel part d'un fichier en `declare(strict_types=1)`, donc PHP refuse de convertir la chaîne en entier. À la séance 4, le routeur faisait la conversion avec `array_map('intval', ...)`. Correction : déclarer `string $id` et convertir avec `(int) $id` dans la méthode.
 
+**Partie 4 : tableau de comparaison**
+
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | `Request::methode()` et `Request::chemin()` | Lues par Flight pour choisir la route, disponibles avec `Flight::request()->method` et `->url` | 7 |
+| Correspondance des routes | `Router::repartir()` parcourt la table et teste chaque motif avec `preg_match()`, puis crée le contrôleur | `Flight::route()` déclare les routes, `Flight::start()` cherche la bonne et crée le contrôleur | 20 |
+| Paramètres d'URL | Groupe `([0-9]+)` dans le motif, puis `array_map('intval', ...)` dans le routeur | `@id:[0-9]+` dans la route. Flight transmet une chaîne, convertie avec `(int)` dans le contrôleur | 2, mais 2 conversions ajoutées dans les contrôleurs |
+| Lecture de GET et POST | `Request::get()` et `Request::post()`, avec `trim()` inclus | `Flight::request()->query` et `->data`. Le `trim()` est à écrire dans le contrôleur | 8 |
+| Rendu des vues | `Controller::vue()` avec `extract()`, `ob_start()` et `require` | `Flight::render()`, appelé deux fois dans `afficher()` | 7, remplacées par les 5 lignes de `afficher()` |
+| Réponses 404 et 405 | Variable `$chemin_connu` dans le routeur et `Controller::erreur()` | 404 personnalisée avec `Flight::map('notFound', ...)` et `erreur()`. 405 envoyée automatiquement par Flight, sans la mise en page | 4 dans le routeur, `erreur()` est conservée dans `helpers.php` |
+| Redirection | `Controller::rediriger()` : `header('Location: ...')` puis `exit`, code 302 | `Flight::redirect()`, code 303, sans arrêt du script : il faut ajouter `return;` | 4 |
+| Chargement des classes | `app/autoload.php` avec `spl_autoload_register()` | `vendor/autoload.php` et la règle PSR-4 de `composer.json`. C'est Composer qui s'en charge, pas Flight | 12 |
+
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : Flight prend en charge ce qui se répète dans toutes les applications web : correspondance des routes, création des contrôleurs, lecture de la requête, rendu des vues, redirection et réponses 404 et 405. Composer prend en charge le chargement des classes. Les fichiers `Router.php`, `Request.php`, `Controller.php` et `autoload.php` (106 lignes) ont disparu.
+>
+> Il reste à notre charge ce qui est propre à l'application : les modèles et l'accès à la base (`Equipement`, `Pret`, `Database`), la validation (`Pret::valider()`), les règles de gestion, les gabarits HTML et l'organisation des dossiers. Les modèles n'ont pas changé depuis la séance 4.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : Les codes 404 et 405 sont les mêmes, mais trois comportements changent :
+> - la redirection renvoie 303 avec Flight, contre 302 à la séance 4 ;
+> - la réponse 405 de Flight est un texte brut avec un en-tête `Allow: POST, OPTIONS`, alors que notre routeur affichait la page d'erreur dans la mise en page, sans cet en-tête ;
+> - Flight ne distingue pas les majuscules dans les adresses : `/EQUIPEMENTS` répond 200, contre 404 à la séance 4.
+>
+> La documentation explique comment utiliser une fonction. Le code source montre ce qu'elle fait exactement dans la version installée (v3.19.6) : valeurs par défaut, ordre des vérifications et cas particuliers. Par exemple, la ligne 167 de `Route.php` ajoute l'option `i` à l'expression régulière, ce qui explique le résultat de `/EQUIPEMENTS`.
 
 ---
 
@@ -84,9 +104,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : `net/Route.php`, méthode `matchUrl()`, lignes 151 à 162. La ligne 156 remplace `@id:[0-9]+` par `(?P<id>[0-9]+)`, un groupe nommé `id`. La ligne 167 compare ensuite l'adresse avec `preg_match()`
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405. `net/Router.php` (lignes 285 à 290) mémorise la route dont l'adresse correspond mais pas la méthode, comme notre variable `$chemin_connu`. `Engine.php` (lignes 701 à 705) choisit alors `methodNotFound()` au lieu de `notFound()`, et `_methodNotFound()` (ligne 912) envoie le code 405 et l'en-tête `Allow`
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303 (`See Other`), valeur par défaut du paramètre `$code` de `_redirect()` (`Engine.php`, ligne 928). À la séance 4, `header('Location: ...')` donnait 302 (`Found`). Le 303 demande au navigateur d'ouvrir la nouvelle adresse en GET, ce qui convient après l'envoi d'un formulaire
 
 ---
 
@@ -122,6 +142,26 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse retenue (résumé)** : ordre des étapes, choix entre `query` et `data`, structure de `Flight::map('notFound', ...)`, relecture du code (`trim()` et `return;` manquants). L'IA a aussi rédigé les textes de la partie 3 de ce journal
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : six routes testées sur une copie du projet (formulaire valide et invalide, retour, 404, 405), recherche de `$_GET`, `$_POST` et `$_SERVER` sans résultat, modèles identiques à la séance 4, 10 tests réussis (vérifications lancées par l'IA)
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 4, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : « Oui, partie 4 », puis « tu peux la remplir »
+- **Réponse retenue (résumé)** : le tableau de comparaison et la conclusion ont été rédigés entièrement par l'IA, à partir du code des séances 4 et 5
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 5, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : « Oui, partie 5 », puis « tu peux rédiger la partie 5 dans le journal »
+- **Réponse retenue (résumé)** : l'IA a indiqué les lignes à lire dans le code de Flight, puis a rédigé entièrement la section 4 et la réponse à la question de la partie 5
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : requêtes `curl -i` sur des copies des séances 4 et 5 : 302 et 303 pour le retour, 405 dans les deux cas pour `GET /prets/3/retour`, 404 et 200 pour `/EQUIPEMENTS` (vérifications lancées par l'IA)
 - **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
