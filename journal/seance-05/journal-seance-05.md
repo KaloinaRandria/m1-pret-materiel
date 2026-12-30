@@ -117,7 +117,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `autoload : invalid value (PSR-4), must be one of psr-0, psr-4, classmap, files, exclude-from-classmap` (`composer.json`, ligne 14, affiché par `composer validate`) | La clé était écrite `PSR-4` en majuscules. Composer ne la reconnaît pas, donc `App\` était absent du chargeur généré et les classes restaient introuvables | Écrire `psr-4` en minuscules, puis relancer `composer dump-autoload` | Lancer `composer validate` après chaque modification de `composer.json` et vérifier que `App\` apparaît dans `vendor/composer/autoload_psr4.php` |
 
 ---
 

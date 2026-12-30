@@ -2,7 +2,7 @@
 
 use App\Core\Database;
 
-require __DIR__ . '/app/autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/config/config.php';
 
 if (!is_dir(dirname(DB_FILE))) {
