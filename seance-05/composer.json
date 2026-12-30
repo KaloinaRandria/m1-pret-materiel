@@ -1,0 +1,12 @@
+{
+    "name": "etu2571/pret-materiel",
+    "authors": [
+        {
+            "name": "Kaloina",
+            "email": "143845374+KaloinaRandria@users.noreply.github.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    }
+}
